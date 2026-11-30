@@ -9,7 +9,7 @@
 <meta property="og:description" content="Surfers Paradise to Southport, street for street. Get notified when it launches.">
 <meta property="og:image" content="https://kostakarathana.github.io/coast-of-gold/mid.jpg">
 <meta name="theme-color" content="#0b0b0a">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-olBvTHtC0TTIwktsJVK5C9ApFQRQEiM3cgHS+HUg7Dc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; connect-src https://app.kit.com; form-action https://app.kit.com; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HX8FUlDpLsK45gMu/zuasHZBHKhH6hMsqdWwEtB0xHI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; connect-src https://app.kit.com; form-action https://app.kit.com; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -151,7 +151,7 @@
       <!-- Kit form "Coast of Gold launch list" -->
       <form id="notify" action="https://app.kit.com/forms/10265225/subscriptions" method="post" novalidate>
         <label class="lead" for="email">Get notified when it launches</label>
-        <input id="email" type="email" name="email_address" placeholder="you@email.com" autocomplete="email" required>
+        <input id="email" type="email" name="email_address" maxlength="254" placeholder="you@email.com" autocomplete="email" required>
         <input class="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit">Notify me</button>
         <p class="note" id="note" aria-live="polite">One email when it&rsquo;s out. No spam.</p>
@@ -172,14 +172,19 @@
 
   const form = document.getElementById('notify');
   const note = document.getElementById('note');
+  let lastSend = 0;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (Date.now() - lastSend < 15000) {
+      note.className = 'note'; note.textContent = 'Give it a few seconds and try again.'; return;
+    }
     const email = form.email_address.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (email.length > 254 || !/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i.test(email)) {
       note.className = 'note'; note.textContent = 'That email doesn’t look right.'; return;
     }
     if (form.querySelector('.hp').value) return;
     const btn = form.querySelector('button');
+    lastSend = Date.now();
     btn.disabled = true; note.className = 'note'; note.textContent = 'Sending…';
     try {
       const fd = new FormData(); fd.append('email_address', email);
