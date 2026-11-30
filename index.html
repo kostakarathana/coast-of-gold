@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coast of Gold</title>
+<meta name="description" content="An open-world game set on the Gold Coast, Surfers Paradise to Southport, street for street. Coming to Mac.">
+<meta property="og:title" content="Coast of Gold">
+<meta property="og:description" content="Surfers Paradise to Southport, street for street. Get notified when it launches.">
+<meta property="og:image" content="mid.jpg">
+<meta name="theme-color" content="#0b0b0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0b0b0a;
+    --paper: #f3eee4;
+    --dim: #a39d92;
+    --gold: #e3a63b;
+    --gap: 6px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--ink); color: var(--paper); }
+  body {
+    font: 400 14px/1.5 "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* top strip */
+  .bar {
+    position: fixed; inset: 0 0 auto 0; z-index: 3;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 18px;
+    font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+    background: linear-gradient(var(--ink), transparent);
+  }
+  .bar b { font: 900 20px/1 "Big Shoulders Display", sans-serif; letter-spacing: .02em; }
+  .bar span { color: var(--dim); }
+
+  /* three vertical films */
+  .films {
+    height: 100svh; min-height: 560px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap);
+    padding: 0;
+  }
+  .films figure { position: relative; overflow: hidden; background: #151513; }
+  .films video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .films figcaption {
+    position: absolute; left: 12px; top: 58px;
+    font-size: 11px; letter-spacing: .06em; color: rgba(243,238,228,.78);
+    text-shadow: 0 1px 2px rgba(0,0,0,.5);
+  }
+  @media (min-width: 900px) {
+    .films {
+      grid-template-columns: repeat(3, min(30vw, calc((100svh - 96px) * 9 / 16)));
+      justify-content: center; align-content: center;
+    }
+    .films figure { height: calc(100svh - 96px); min-height: 480px; }
+    .films figcaption { top: 12px; }
+  }
+
+  /* the bit that matters */
+  .launch {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+    padding: 0 18px 28px;
+    background: linear-gradient(transparent, rgba(11,11,10,.5) 35%, rgba(11,11,10,.9) 75%, var(--ink));
+  }
+  .launch .inner { max-width: 1040px; margin: 0 auto; padding-top: 72px; }
+  h1 {
+    font: 900 clamp(64px, 15vw, 188px)/.82 "Big Shoulders Display", sans-serif;
+    letter-spacing: -.01em; text-transform: uppercase;
+  }
+  .sub { margin: 14px 0 22px; max-width: 46ch; color: var(--paper); font-size: 15px; }
+  .sub em { font-style: normal; color: var(--gold); }
+
+  form { display: flex; flex-wrap: wrap; gap: 0; max-width: 560px; }
+  label.lead { width: 100%; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
+  input[type=email] {
+    flex: 1 1 240px; min-width: 0;
+    font: inherit; font-size: 16px; color: var(--paper);
+    background: rgba(243,238,228,.06);
+    border: 1px solid rgba(243,238,228,.35); border-right: 0;
+    padding: 14px 14px; border-radius: 0; outline: none;
+  }
+  input[type=email]::placeholder { color: #7f7a71; }
+  input[type=email]:focus { border-color: var(--gold); background: rgba(243,238,228,.1); }
+  button {
+    font: 900 20px/1 "Big Shoulders Display", sans-serif; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--ink); background: var(--paper); border: 1px solid var(--paper);
+    padding: 0 22px; cursor: pointer; border-radius: 0;
+  }
+  button:hover { background: var(--gold); border-color: var(--gold); }
+  button:disabled { opacity: .6; cursor: default; }
+  .note { width: 100%; margin-top: 10px; font-size: 12px; color: var(--dim); min-height: 1.5em; }
+  .note.ok { color: var(--gold); }
+
+  .hp { position: absolute; left: -9999px; }
+
+  footer {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    padding: 22px 18px 28px; font-size: 11px; color: #6f6a62; letter-spacing: .04em;
+    border-top: 1px solid #1d1c1a;
+  }
+
+  @media (max-width: 899px) {
+    .films figcaption { display: none; }
+    .bar span { display: none; }
+  }
+  @media (max-width: 480px) {
+    form { flex-direction: column; }
+    input[type=email] { border-right: 1px solid rgba(243,238,228,.35); flex-basis: auto; }
+    button { padding: 15px; margin-top: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .films video { display: none; }
+    .films figure { background-size: cover; background-position: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <b>COAST OF GOLD</b>
+  <span>For Mac &middot; 2026</span>
+</header>
+
+<main style="position:relative">
+  <section class="films" aria-label="Gameplay footage">
+    <figure style="background-image:url(left.jpg)">
+      <video src="left.mp4" poster="left.jpg" autoplay muted loop playsinline preload="auto"></video>
+      <figcaption>27.97&deg;S &middot; Main Beach</figcaption>
+    </figure>
+    <figure style="background-image:url(mid.jpg)">
+      <video src="mid.mp4" poster="mid.jpg" autoplay muted loop playsinline preload="auto"></video>
+      <figcaption>Gold Coast Hwy &middot; northbound</figcaption>
+    </figure>
+    <figure style="background-image:url(right.jpg)">
+      <video src="right.mp4" poster="right.jpg" autoplay muted loop playsinline preload="auto"></video>
+      <figcaption>28.00&deg;S &middot; Surfers Paradise</figcaption>
+    </figure>
+  </section>
+
+  <section class="launch">
+    <div class="inner">
+      <h1>Coast of<br>Gold</h1>
+      <p class="sub">An open-world game built street for street on the real Gold Coast, from <em>Surfers Paradise</em> to <em>Southport</em>. Drive it, fly it, own a piece of it.</p>
+
+      <!-- Kit form "Coast of Gold launch list" -->
+      <form id="notify" action="https://app.kit.com/forms/10265225/subscriptions" method="post" novalidate>
+        <label class="lead" for="email">Get notified when it launches</label>
+        <input id="email" type="email" name="email_address" placeholder="you@email.com" autocomplete="email" required>
+        <input class="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Notify me</button>
+        <p class="note" id="note" aria-live="polite">One email when it&rsquo;s out. No spam.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>&copy; 2026 Coast of Gold</span>
+  <span>Footage captured in-game.</span>
+</footer>
+
+<script>
+  // keep the three films in step and nudge autoplay on browsers that stall
+  const vids = [...document.querySelectorAll('.films video')];
+  vids.forEach(v => { v.muted = true; const p = v.play(); if (p) p.catch(() => {}); });
+
+  const form = document.getElementById('notify');
+  const note = document.getElementById('note');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = form.email_address.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      note.className = 'note'; note.textContent = 'That email doesn’t look right.'; return;
+    }
+    if (form.querySelector('.hp').value) return;
+    const btn = form.querySelector('button');
+    btn.disabled = true; note.className = 'note'; note.textContent = 'Sending…';
+    try {
+      const fd = new FormData(); fd.append('email_address', email);
+      const r = await fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error(r.status);
+      const data = await r.json();
+      if (data.status === 'failed') {
+        note.className = 'note';
+        note.textContent = (data.errors && data.errors.messages && data.errors.messages[0]) || 'Something went wrong. Try again?';
+        return;
+      }
+      form.reset();
+      note.className = 'note ok';
+      note.textContent = 'You’re on the list. Check your inbox to confirm.';
+    } catch (err) {
+      form.submit(); // plain post to Kit as a fallback
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
