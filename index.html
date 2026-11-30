@@ -62,22 +62,76 @@
     .films figcaption { top: 12px; }
   }
 
-  /* the bit that matters */
+  /* stage: films + shade + title + form */
+  .stage { position: relative; overflow: hidden; }
+  .films figure { animation: film-in 1.5s cubic-bezier(.2,.7,.1,1) both; }
+  .films figure:nth-child(2) { animation-delay: .12s; }
+  .films figure:nth-child(3) { animation-delay: .24s; }
+  @keyframes film-in {
+    from { opacity: 0; transform: translateY(40px) scale(1.06); filter: brightness(.25); }
+    to   { opacity: 1; transform: none; filter: none; }
+  }
+
+  .shade {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      radial-gradient(ellipse 75% 32% at 50% 50%, rgba(11,11,10,.5), transparent 72%),
+      linear-gradient(transparent 58%, rgba(11,11,10,.82) 84%, var(--ink));
+  }
+  .halo {
+    position: absolute; left: 50%; top: 50%; z-index: 1; pointer-events: none;
+    width: min(1100px, 110vw); height: 38vh; transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, rgba(227,166,59,.26), transparent);
+    animation: halo-in 1.6s ease .6s both, halo 4.6s ease-in-out 2.2s infinite;
+  }
+  @keyframes halo-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes halo { 0%,100% { opacity: .75; } 50% { opacity: 1.25; transform: translate(-50%, -50%) scale(1.06); } }
+
+  h1 {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    display: grid; place-items: center;
+    perspective: 900px;
+    font: 900 clamp(54px, 13.4vw, 214px)/.9 "Big Shoulders Display", sans-serif;
+    letter-spacing: .01em; text-transform: uppercase; white-space: nowrap;
+  }
+  .t3d {
+    display: inline-block; transform-style: preserve-3d;
+    transform: rotateX(16deg);
+    animation: pulse 4.6s ease-in-out 2.2s infinite;
+  }
+  .t3d .l {
+    display: inline-block; color: #fbf4e6;
+    text-shadow:
+      0 .006em 0 #e2ae54, 0 .012em 0 #d29c41, 0 .018em 0 #c08a32,
+      0 .024em 0 #ad7826, 0 .03em 0 #99661c, 0 .036em 0 #855614,
+      0 .042em 0 #70470e, 0 .048em 0 #5a3909,
+      0 .06em .02em rgba(0,0,0,.55), 0 .1em .12em rgba(0,0,0,.5), 0 .22em .34em rgba(0,0,0,.38);
+    animation: drop 1.1s cubic-bezier(.17,.84,.24,1) both;
+    animation-delay: calc(.35s + var(--i) * 65ms);
+  }
+  .t3d .sp { display: inline-block; width: .26em; }
+  @keyframes drop {
+    0%   { opacity: 0; transform: translateZ(-700px) translateY(.5em) rotateX(-75deg); filter: blur(14px); }
+    55%  { opacity: 1; filter: blur(0); }
+    80%  { transform: translateZ(30px) translateY(-.03em) rotateX(6deg); }
+    100% { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes pulse {
+    0%,100% { transform: rotateX(16deg) scale(1); }
+    50%     { transform: rotateX(11deg) scale(1.035); }
+  }
+
   .launch {
     position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
-    padding: 0 18px 28px;
-    background: linear-gradient(transparent, rgba(11,11,10,.5) 35%, rgba(11,11,10,.9) 75%, var(--ink));
+    display: flex; justify-content: center;
+    padding: 0 18px 34px;
+    animation: rise .9s ease 1.5s both;
   }
-  .launch .inner { max-width: 1040px; margin: 0 auto; padding-top: 72px; }
-  h1 {
-    font: 900 clamp(64px, 15vw, 188px)/.82 "Big Shoulders Display", sans-serif;
-    letter-spacing: -.01em; text-transform: uppercase;
-  }
-  .sub { margin: 14px 0 22px; max-width: 46ch; color: var(--paper); font-size: 15px; }
-  .sub em { font-style: normal; color: var(--gold); }
+  .bar { animation: rise .8s ease 1.2s both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-  form { display: flex; flex-wrap: wrap; gap: 0; max-width: 560px; }
-  label.lead { width: 100%; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
+  form { display: flex; flex-wrap: wrap; gap: 0; width: 100%; max-width: 520px; }
+  label.lead { width: 100%; text-align: center; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--paper); opacity: .8; margin-bottom: 10px; }
   input[type=email] {
     flex: 1 1 240px; min-width: 0;
     font: inherit; font-size: 16px; color: var(--paper);
@@ -94,7 +148,7 @@
   }
   button:hover { background: var(--gold); border-color: var(--gold); }
   button:disabled { opacity: .6; cursor: default; }
-  .note { width: 100%; margin-top: 10px; font-size: 12px; color: var(--dim); min-height: 1.5em; }
+  .note { width: 100%; text-align: center; margin-top: 10px; font-size: 12px; color: var(--dim); min-height: 1.5em; }
   .note.ok { color: var(--gold); }
 
   .hp { position: absolute; left: -9999px; }
@@ -117,6 +171,7 @@
   @media (prefers-reduced-motion: reduce) {
     .films video { display: none; }
     .films figure { background-size: cover; background-position: center; }
+    .films figure, .halo, .t3d, .t3d .l, .launch, .bar { animation: none !important; }
   }
 </style>
 </head>
@@ -127,7 +182,7 @@
   <span>For Mac &middot; 2026</span>
 </header>
 
-<main style="position:relative">
+<main class="stage">
   <section class="films" aria-label="Gameplay footage">
     <figure style="background-image:url(left.jpg)">
       <video src="left.mp4" poster="left.jpg" autoplay muted loop playsinline preload="auto"></video>
@@ -143,18 +198,20 @@
     </figure>
   </section>
 
+  <div class="shade"></div>
+  <div class="halo"></div>
+
+  <h1 aria-label="Coast of Gold"><span class="t3d" aria-hidden="true"><span class="l" style="--i:0">C</span><span class="l" style="--i:1">O</span><span class="l" style="--i:2">A</span><span class="l" style="--i:3">S</span><span class="l" style="--i:4">T</span><span class="sp"></span><span class="l" style="--i:5">O</span><span class="l" style="--i:6">F</span><span class="sp"></span><span class="l" style="--i:7">G</span><span class="l" style="--i:8">O</span><span class="l" style="--i:9">L</span><span class="l" style="--i:10">D</span></span></h1>
+
   <section class="launch">
     <div class="inner">
-      <h1>Coast of<br>Gold</h1>
-      <p class="sub">An open-world game built street for street on the real Gold Coast, from <em>Surfers Paradise</em> to <em>Southport</em>. Drive it, fly it, own a piece of it.</p>
-
       <!-- Kit form "Coast of Gold launch list" -->
       <form id="notify" action="https://app.kit.com/forms/10265225/subscriptions" method="post" novalidate>
         <label class="lead" for="email">Get notified when it launches</label>
         <input id="email" type="email" name="email_address" maxlength="254" placeholder="you@email.com" autocomplete="email" required>
         <input class="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit">Notify me</button>
-        <p class="note" id="note" aria-live="polite">One email when it&rsquo;s out. No spam.</p>
+        <p class="note" id="note" aria-live="polite">You&rsquo;ll be notified when the game is launched. No spam!</p>
       </form>
     </div>
   </section>
